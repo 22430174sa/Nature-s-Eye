@@ -177,7 +177,7 @@
 }
 
 .nav-saved-badge {
-  background-color: #ff4d4f;
+  background-color: #4CAF50 ;
   color: white;
   font-size: 11px;
   font-weight: bold;
@@ -296,3 +296,23 @@
     display: none; 
   }
 }
+.nav-saved-btn,
+.nav-my-page-btn,
+.nav-login-btn {
+  text-decoration: none;
+}
+
+.nav-my-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+
+.nav-logout-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+

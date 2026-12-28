@@ -1,0 +1,143 @@
+.admin-container {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.admin-header {
+  margin-bottom: 28px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.admin-header h1 {
+  color: #1b4332;
+  margin: 0 0 6px 0;
+  font-size: 1.9rem;
+}
+
+.admin-header p {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.admin-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.admin-card h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #2d6a3e;
+  font-size: 1.25rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  outline: none;
+  border-color: #2d6a3e;
+}
+
+.admin-save-btn {
+  margin-top: 8px;
+  padding: 11px 18px;
+  background-color: #2d6a3e;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin-save-btn:hover {
+  background-color: #1b4332;
+}
+
+.admin-table-section {
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.admin-table th {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.admin-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.admin-delete-btn {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .admin-content-grid {
+    grid-template-columns: 1fr;
+  }
+}

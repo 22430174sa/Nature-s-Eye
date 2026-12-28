@@ -1,64 +1,161 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import api from '../api';
 import '../Style/ClubTrips.css';
 
-const CLUB_TRIPS_DATA = [
-  {
-    id: 1,
-    country: "Switzerland",
-    clubName: "Alpine Wonders Association",
-    tripTitle: "Eiger Trail & Hidden Valleys Eco-Trek",
-    duration: "6 Days",
-    groupSize: "Max 12 People",
-    landscape: "Glaciers, Green Alpine Meadows, Waterfalls",
-    description: "An organized non-profit trek aiming to explore and clean up high-altitude trails while documenting rare alpine flowers.",
-    contactEmail: "expeditions@alpine-wonders.org"
-  },
-  {
-    id: 2,
-    country: "Japan",
-    clubName: "Shinrin-Yoku Hiking Fellowship",
-    tripTitle: "Ancient Cedar Forests of Yakushima",
-    duration: "5 Days",
-    groupSize: "Max 8 People",
-    landscape: "Subtropical Moss Forests, Ancient Trees, Mist Ravines",
-    description: "A cultural exploration group focused on deep immersion into ancient mossy forests and misty river streams.",
-    contactEmail: "info@yakushima-fellowship.jp"
-  },
-  {
-    id: 3,
-    country: "Peru",
-    clubName: "Andean Heritage Trails",
-    tripTitle: "Cordillera Blanca High-Pass Journey",
-    duration: "8 Days",
-    groupSize: "Max 10 People",
-    landscape: "Snow Peaks, Turquoise Lakes, High-Altitude Steppes",
-    description: "A community-led exploration supporting local mountain guides and tracking environmental impact on retreating glaciers.",
-    contactEmail: "travel@andeantrails.org"
-  }
-];
-
 export default function ClubTrips() {
+  const [trips, setTrips] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState("All");
+  const [showTripForm, setShowTripForm] = useState(false);
 
-  const countries = ["All", ...new Set(CLUB_TRIPS_DATA.map(trip => trip.country))];
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  const isOrganizer = currentUser && currentUser.role === 'organizer';
 
-  const filteredTrips = selectedCountry === "All" 
-    ? CLUB_TRIPS_DATA 
-    : CLUB_TRIPS_DATA.filter(trip => trip.country === selectedCountry);
+  const [newTrip, setNewTrip] = useState({
+    clubName: currentUser?.clubName || '',
+    country: '',
+    tripTitle: '',
+    duration: '',
+    groupSize: '',
+    landscape: '',
+    description: ''
+  });
+
+  const fetchTrips = async () => {
+    try {
+      const res = await api.get('/trips');
+      setTrips(res.data);
+    } catch (err) {
+      console.error("Error fetching trips:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchTrips();
+  }, []);
+
+  const handleCreateTrip = async (e) => {
+    e.preventDefault();
+    try {
+      await api.post('/trips', {
+        ...newTrip,
+        organizer_id: currentUser.id,
+        registrationNo: currentUser.registrationNo || null,
+        contactEmail: currentUser.email
+      });
+      alert("Expedition published!");
+      setShowTripForm(false);
+      setNewTrip({
+        clubName: currentUser?.clubName || '',
+        country: '',
+        tripTitle: '',
+        duration: '',
+        groupSize: '',
+        landscape: '',
+        description: ''
+      });
+      fetchTrips();
+    } catch (err) {
+      alert(err.response?.data?.error || "Failed to publish trip.");
+    }
+  };
+
+  const countries = ["All", ...new Set(trips.map(trip => trip.country))];
+
+  const filteredTrips = selectedCountry === "All"
+    ? trips
+    : trips.filter(trip => trip.country === selectedCountry);
 
   return (
     <div className="club-trips-container">
-    
       <header className="club-trips-header">
         <h1>Global Club Expeditions</h1>
         <p>Discover community-led hiking clubs and natural landscape excursions organized around the world.</p>
+
+        {isOrganizer && (
+          <button
+            type="button"
+            onClick={() => setShowTripForm(!showTripForm)}
+            className="club-contact-btn trip-toggle-btn"
+          >
+            {showTripForm ? "Close Form" : "+ Post New Expedition"}
+          </button>
+        )}
       </header>
+
+      {isOrganizer && showTripForm && (
+        <section className="trip-studio-box">
+          <h3>Publish a Club Expedition</h3>
+          <form onSubmit={handleCreateTrip} className="trip-studio-form">
+            <input
+              type="text"
+              placeholder="Official Club Name *"
+              value={newTrip.clubName}
+              onChange={(e) => setNewTrip({ ...newTrip, clubName: e.target.value })}
+              className="trip-input"
+              required
+            />
+            <input
+              type="text"
+              placeholder="Expedition Title (e.g., Qadisha Valley Eco-Trek) *"
+              value={newTrip.tripTitle}
+              onChange={(e) => setNewTrip({ ...newTrip, tripTitle: e.target.value })}
+              className="trip-input"
+              required
+            />
+            <div className="trip-row-three-col">
+              <input
+                type="text"
+                placeholder="Country (e.g., Lebanon) *"
+                value={newTrip.country}
+                onChange={(e) => setNewTrip({ ...newTrip, country: e.target.value })}
+                className="trip-input"
+                required
+              />
+              <input
+                type="text"
+                placeholder="Duration (e.g., 3 Days) *"
+                value={newTrip.duration}
+                onChange={(e) => setNewTrip({ ...newTrip, duration: e.target.value })}
+                className="trip-input"
+                required
+              />
+              <input
+                type="text"
+                placeholder="Group Size (e.g., Max 12) *"
+                value={newTrip.groupSize}
+                onChange={(e) => setNewTrip({ ...newTrip, groupSize: e.target.value })}
+                className="trip-input"
+                required
+              />
+            </div>
+            <input
+              type="text"
+              placeholder="Landscape Focus (e.g., Cedar Forests, Waterfalls) *"
+              value={newTrip.landscape}
+              onChange={(e) => setNewTrip({ ...newTrip, landscape: e.target.value })}
+              className="trip-input"
+              required
+            />
+            <textarea
+              placeholder="Expedition description and goals *"
+              rows="3"
+              value={newTrip.description}
+              onChange={(e) => setNewTrip({ ...newTrip, description: e.target.value })}
+              className="trip-textarea"
+              required
+            />
+            <button type="submit" className="club-contact-btn trip-submit-btn">
+              Publish Expedition
+            </button>
+          </form>
+        </section>
+      )}
 
       <div className="filter-wrapper">
         <label htmlFor="country-select">Filter by Country: </label>
-        <select 
-          id="country-select" 
-          value={selectedCountry} 
+        <select
+          id="country-select"
+          value={selectedCountry}
           onChange={(e) => setSelectedCountry(e.target.value)}
           className="country-dropdown-filter"
         >
@@ -72,20 +169,20 @@ export default function ClubTrips() {
         {filteredTrips.map(trip => (
           <div key={trip.id} className="club-trip-card">
             <div className="card-badge-country">{trip.country}</div>
-            <span className="organizer-tag">👥 Hosted by: {trip.clubName}</span>
+            <span className="organizer-tag">Hosted by: {trip.clubName}</span>
             <h3>{trip.tripTitle}</h3>
-            
+
             <div className="trip-specs-row">
               <span>⏱️ {trip.duration}</span>
               <span>🎒 {trip.groupSize}</span>
             </div>
 
             <div className="landscape-highlight">
-              <strong>🏞️ Landscape Focus:</strong> {trip.landscape}
+              <strong>Landscape Focus:</strong> {trip.landscape}
             </div>
 
             <p className="trip-summary">{trip.description}</p>
-            
+
             <a href={`mailto:${trip.contactEmail}`} className="club-contact-btn">
               Inquire About Joining
             </a>

@@ -1,0 +1,56 @@
+.contact-container {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 0 20px;
+  color: #1e293b;
+}
+
+.contact-top {
+  background-color: #2d6a3e;
+  color: #ffffff;
+  padding: 36px 30px;
+  border-radius: 14px 14px 0 0;
+  text-align: center;
+}
+
+.contact-top h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.contact-content {
+  background-color: #ffffff;
+  border: 1px solid #d4e5d9;
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  padding: 36px 40px;
+  line-height: 1.75;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.contact-body {
+  font-size: 1.05rem;
+  color: #334155;
+  white-space: pre-line;
+  margin: 0 0 24px 0;
+}
+
+.contact-email-box {
+  background-color: #f0f7f2;
+  border: 1px solid #c6dfd0;
+  border-radius: 10px;
+  padding: 16px 22px;
+  display: inline-block;
+  color: #1b4332;
+  font-size: 1.05rem;
+}
+
+.contact-email-link {
+  color: #2d6a3e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+}

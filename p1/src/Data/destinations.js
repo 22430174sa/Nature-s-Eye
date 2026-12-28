@@ -81,6 +81,7 @@ const destinations = [
     id: 8,
     category: "Mountains",
     title: "Aammiq Wetland",
+    location: "Bekaa Valley, Lebanon",
     image:amjad2, 
     description: "A panoramic view of Lebanon's largest freshwater wetland reserve.",
     photographer: "Amjad Ayoub"
