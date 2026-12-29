@@ -9,7 +9,7 @@ const Home = () => {
 
   const serverRoot = api.defaults.baseURL
     ? api.defaults.baseURL.replace(/\/api\/?$/, '')
-    : 'http://localhost:5000';
+    : 'https://nature-s-eye-production.up.railway.app';
 
   const resolveImage = (dbUrl, defaultPath) => {
     const path = dbUrl || defaultPath;
