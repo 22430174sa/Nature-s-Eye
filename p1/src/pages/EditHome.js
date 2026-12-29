@@ -21,7 +21,7 @@ export default function EditHome() {
 
   const serverRoot = api.defaults.baseURL
     ? api.defaults.baseURL.replace(/\/api\/?$/, '')
-    : 'https://railway.app';
+    : 'nature-s-eye-production.up.railway.app';
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("currentUser"));
