@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://railway.app';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'nature-s-eye-production.up.railway.app';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
