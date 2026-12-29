@@ -56,7 +56,7 @@ export default function AdminDashboard() {
   const handleSaveAboutUs = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post('/admin/content', {
+      const res = await api.put('/admin/content', {
         sections: Object.values(aboutSections)
       });
       alert(res.data.message);
@@ -68,8 +68,7 @@ export default function AdminDashboard() {
   const handleSaveContactUs = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post('/admin/content', {
-        section_key: 'contact_us',
+      const res = await api.put('/admin/content/contact_us', {
         title: contactUs.title,
         subtitle: contactUs.subtitle,
         body_text: contactUs.body_text
@@ -83,7 +82,7 @@ export default function AdminDashboard() {
   const handleDeletePhotographer = async (userId, name) => {
     if (!window.confirm(`Permanently delete photographer "${name}" and all their photos?`)) return;
     try {
-      await api.post('/delete-user', { user_id: userId });
+      await api.delete(`/users/${userId}`);
       window.dispatchEvent(new Event("authUpdated"));
       fetchAdminData();
     } catch (err) {
@@ -102,7 +101,6 @@ export default function AdminDashboard() {
   };
 
   if (loading) return <div className="admin-container"><p>Loading Admin Panel...</p></div>;
-
   return (
     <div className="admin-container">
       <header className="admin-header">

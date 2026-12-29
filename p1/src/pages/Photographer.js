@@ -88,7 +88,6 @@ function Photographer() {
     e.preventDefault();
     setSavingProfile(true);
     const formData = new FormData();
-    formData.append("user_id", currentUser.id);
     formData.append("tagline", editData.tagline);
     formData.append("instagram_url", editData.instagram_url);
     formData.append("achievement_1", editData.achievement_1);
@@ -99,7 +98,7 @@ function Photographer() {
       formData.append("avatar", avatarFile);
     }
     try {
-      await api.post("/update-profile", formData);
+      await api.put(`/photographers/${currentUser.id}`, formData);
       alert("Profile updated successfully!");
       setShowEditForm(false);
       setAvatarFile(null);
@@ -114,7 +113,7 @@ function Photographer() {
   const handleDeleteAccount = async () => {
     if (!window.confirm("Are you sure you want to permanently delete your account, profile, and all uploaded photos?")) return;
     try {
-      await api.post("/delete-user", { user_id: currentUser.id });
+      await api.delete(`/users/${currentUser.id}`);
       localStorage.removeItem("currentUser");
       localStorage.removeItem("token");
       window.dispatchEvent(new Event("authUpdated"));
@@ -125,18 +124,18 @@ function Photographer() {
     }
   };
 
+  const handleDeletePhoto = async (photoId) => {
+    if (!window.confirm("Delete this photo permanently?")) return;
+    try {
+      await api.delete(`/photos/${photoId}`);
+      fetchPhotographerData();
+    } catch (err) {
+      alert(err.response?.data?.error || "Failed to delete photo.");
+    }
+  };
+
   if (loading) return <div className="profile-page-container"><p>Loading profile...</p></div>;
   if (!profile) return <div className="profile-page-container"><p>Photographer not found.</p></div>;
-const handleDeletePhoto = async (photoId) => {
-  if (!window.confirm("Delete this photo permanently?")) return;
-  try {
-    await api.delete(`/photos/${photoId}?user_id=${currentUser.id}`);
-    fetchPhotographerData(); // <-- Add this line back right here
-  } catch (err) {
-    alert(err.response?.data?.error || "Failed to delete photo.");
-  }
-};
-
   return (
     <div className="profile-page-container">
       <header className="profile-header">
@@ -242,27 +241,26 @@ const handleDeletePhoto = async (photoId) => {
         </div>
       </section>
 
-     <section className="profile-photos-grid">
-  {photos.length === 0 ? (
-    <p>No photos found for {profile.name} yet.</p>
-  ) : (
-    photos.map((photo) => (
-      <div key={photo.id} className="owner-photo-wrapper">
-        <PhotoCard photo={photo} minimal={true} />
-        {isOwner && (
-          <button
-            type="button"
-            onClick={() => handleDeletePhoto(photo.id)}
-            className="delete-single-photo-btn"
-          >
-            🗑 Delete Photo
-          </button>
+      <section className="profile-photos-grid">
+        {photos.length === 0 ? (
+          <p>No photos found for {profile.name} yet.</p>
+        ) : (
+          photos.map((photo) => (
+            <div key={photo.id} className="owner-photo-wrapper">
+              <PhotoCard photo={photo} minimal={true} />
+              {isOwner && (
+                <button
+                  type="button"
+                  onClick={() => handleDeletePhoto(photo.id)}
+                  className="delete-single-photo-btn"
+                >
+                  🗑 Delete Photo
+                </button>
+              )}
+            </div>
+          ))
         )}
-      </div>
-    ))
-  )}
-</section>
-
+      </section>
     </div>
   );
 }

@@ -19,7 +19,9 @@ export default function EditHome() {
     home_card_3: { section_key: 'home_card_3', title: '', subtitle: '', body_text: '', image_url: '' }
   });
 
-  const serverRoot = api.defaults.baseURL ? api.defaults.baseURL.replace(/\/api\/?$/, '') : 'http://localhost:5000';
+  const serverRoot = api.defaults.baseURL
+    ? api.defaults.baseURL.replace(/\/api\/?$/, '')
+    : 'https://railway.app';
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("currentUser"));
@@ -82,11 +84,11 @@ export default function EditHome() {
   const handleSaveHome = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.post('/admin/content', {
+      const res = await api.put('/admin/content', {
         sections: Object.values(homeSections)
       });
       alert(res.data.message || "Home page updated successfully!");
-      navigate('/admin'); // Redirects back to Admin page after saving
+      navigate('/admin');
     } catch (err) {
       alert(err.response?.data?.error || "Failed to update Home Page.");
     }
