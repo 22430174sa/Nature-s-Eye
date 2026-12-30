@@ -23,7 +23,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve uploaded images statically from /uploads
-const uploadDir = path.join(__dirname, "uploads");
+const uploadDir = process.env.UPLOAD_DIR || "/app/uploads";
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
