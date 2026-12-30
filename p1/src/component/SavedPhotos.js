@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import PhotoCard from "./PhotoCard";
 import api from "../api";
@@ -8,15 +9,33 @@ function SavedPhotos() {
 
   useEffect(() => {
     const loadSaved = async () => {
-      const savedIds = JSON.parse(localStorage.getItem("savedPhotos")) || [];
-      if (savedIds.length === 0) {
-        setSavedList([]);
-        return;
-      }
-
       try {
+        const savedIds = JSON.parse(
+          localStorage.getItem("savedPhotos") || "[]"
+        );
+
         const res = await api.get('/photos');
-        const filtered = res.data.filter(photo => savedIds.includes(Number(photo.id)));
+        const photos = res.data;
+
+        // Keep only IDs belonging to photos that still exist.
+        const existingIds = new Set(
+          photos.map(photo => String(photo.id))
+        );
+
+        const validIds = savedIds.filter(id =>
+          existingIds.has(String(id))
+        );
+
+        // Remove deleted photo IDs from browser storage.
+        if (JSON.stringify(savedIds) !== JSON.stringify(validIds)) {
+          localStorage.setItem("savedPhotos", JSON.stringify(validIds));
+          window.dispatchEvent(new Event("savedPhotosUpdated"));
+        }
+
+        const filtered = photos.filter(photo =>
+          validIds.some(id => String(id) === String(photo.id))
+        );
+
         setSavedList(filtered);
       } catch (err) {
         console.error("Failed to load saved photos:", err);
@@ -31,11 +50,17 @@ function SavedPhotos() {
       <h2>Your Saved Collection</h2>
 
       {savedList.length === 0 ? (
-        <p className="empty-message">You haven't saved any locations yet. 🤍</p>
+        <p className="empty-message">
+          You haven't saved any locations yet. 🤍
+        </p>
       ) : (
         <div className="photos-grid">
-          {savedList.map((photo) => (
-            <PhotoCard key={photo.id} photo={photo} showPhotographer={true} />
+          {savedList.map(photo => (
+            <PhotoCard
+              key={photo.id}
+              photo={photo}
+              showPhotographer={true}
+            />
           ))}
         </div>
       )}

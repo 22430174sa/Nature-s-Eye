@@ -19,10 +19,31 @@ const NavBar = () => {
   };
 
   useEffect(() => {
-    const updateCount = () => {
-      const saved = JSON.parse(localStorage.getItem("savedPhotos")) || [];
-      setSavedCount(saved.length);
-    };
+   const updateCount = async () => {
+  const saved = JSON.parse(localStorage.getItem("savedPhotos") || "[]");
+
+  if (saved.length === 0) {
+    setSavedCount(0);
+    return;
+  }
+
+  try {
+    const res = await api.get('/photos');
+
+    const existingIds = new Set(
+      res.data.map(photo => String(photo.id))
+    );
+
+    const validIds = saved.filter(id =>
+      existingIds.has(String(id))
+    );
+
+    localStorage.setItem("savedPhotos", JSON.stringify(validIds));
+    setSavedCount(validIds.length);
+  } catch (err) {
+    console.error("Failed to update saved photos count:", err);
+  }
+};
 
     const updateAuth = () => {
       setCurrentUser(JSON.parse(localStorage.getItem("currentUser")));

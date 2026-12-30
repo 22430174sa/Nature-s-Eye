@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../api';
 import "../Style/signup.css";
+import { countryOptions } from '../Data/countries';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -116,21 +117,25 @@ const Signup = () => {
               required
             />
           </div>
-          <div className="input-group country-section">
-            <select
-              id="country"
-              name="country"
-              value={formData.country}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>Select your country *</option>
-              <option value="US">United States</option>
-              <option value="UK">United Kingdom</option>
-              <option value="LB">Lebanon</option>
-              <option value="FR">France</option>
-            </select>
-          </div>
+         <div className="input-group country-section">
+  <select
+    id="country"
+    name="country"
+    value={formData.country}
+    onChange={handleChange}
+    required
+  >
+    <option value="" disabled>
+      Select your country *
+    </option>
+
+    {countryOptions.map((country) => (
+      <option key={country.code} value={country.code}>
+        {country.name}
+      </option>
+    ))}
+  </select>
+</div>
 
           {formData.role === 'organizer' && (
             <div className="verification-fields-wrapper animate-fade-in">

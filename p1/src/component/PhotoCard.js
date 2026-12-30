@@ -6,23 +6,28 @@ function PhotoCard({ photo, showPhotographer = false, minimal = false }) {
 
   useEffect(() => {
     const savedPhotos = JSON.parse(localStorage.getItem("savedPhotos")) || [];
-    setSaved(savedPhotos.includes(photo.id));
+   setSaved(savedPhotos.some(id => String(id) === String(photo.id)));
   }, [photo.id]);
 
   const handleSave = (e) => {
-    e.stopPropagation();
-    let savedPhotos = JSON.parse(localStorage.getItem("savedPhotos")) || [];
+  e.stopPropagation();
 
-    if (saved) {
-      savedPhotos = savedPhotos.filter(id => id !== photo.id);
-    } else {
-      savedPhotos.push(photo.id);
-    }
+  let savedPhotos = JSON.parse(
+    localStorage.getItem("savedPhotos") || "[]"
+  );
 
-    localStorage.setItem("savedPhotos", JSON.stringify(savedPhotos));
-    window.dispatchEvent(new Event("savedPhotosUpdated"));
-    setSaved(!saved);
-  };
+  if (saved) {
+    savedPhotos = savedPhotos.filter(
+      id => String(id) !== String(photo.id)
+    );
+  } else {
+    savedPhotos.push(photo.id);
+  }
+
+  localStorage.setItem("savedPhotos", JSON.stringify(savedPhotos));
+  window.dispatchEvent(new Event("savedPhotosUpdated"));
+  setSaved(!saved);
+};
 
   return (
     <div className={`photo-card ${minimal ? "minimal-card" : ""}`}>

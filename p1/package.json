@@ -9,6 +9,7 @@
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.22.0",
     "bootstrap": "^5.3.8",
+    "countries-list": "^3.4.1",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^1.69.0",
     "qrcode.react": "^4.2.0",

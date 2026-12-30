@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import '../Style/Login.css';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
-
+import { countryOptions } from '../Data/countries';
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -73,19 +73,23 @@ const Login = () => {
         </div>
         <div className="input-group">
           <label>Country</label>
-          <select
-            id="country"
-            name="country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            required
-          >
-            <option value="" disabled>Select your country</option>
-            <option value="US">United States</option>
-            <option value="UK">United Kingdom</option>
-            <option value="LB">Lebanon</option>
-            <option value="FR">France</option>
-          </select>
+         <select
+  id="country"
+  name="country"
+  value={country}
+  onChange={(e) => setCountry(e.target.value)}
+  required
+>
+  <option value="" disabled>
+    Select your country
+  </option>
+
+  {countryOptions.map((country) => (
+    <option key={country.code} value={country.code}>
+      {country.name}
+    </option>
+  ))}
+</select>
         </div>
         <button type="submit" className="login-button">Login</button>
         <div className="form-footer">

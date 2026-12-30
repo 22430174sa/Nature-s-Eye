@@ -31,7 +31,7 @@ function App() {
           <Route path="/Contact" element={<Contact />} />
           <Route path="/SavedPhotos" element={<SavedPhotos />} />
            <Route path="/admin"  element={<AdminDashboard />} />
-          <Route path="/admin/edithomepage "  element={<EditHome />} />
+        <Route path="/admin/edithomepage" element={<EditHome />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/club-expeditions" element={<ClubTrips />} />
