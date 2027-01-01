@@ -56,9 +56,8 @@ const countryToFlag = (country) => {
   return map[country?.toLowerCase()] || "UN";
 };
 
-// ==========================================
 // RBAC & JWT AUTHENTICATION MIDDLEWARE
-// ==========================================
+
 const verifyToken = (req, res, next) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -82,14 +81,15 @@ const authorizeRoles = (...allowedRoles) => {
   };
 };
 
-// ==========================================
-// 1. AUTHENTICATION (SIGNUP & LOGIN)
-// ==========================================
+
+//  AUTHENTICATION (SIGNUP & LOGIN)
+
 app.post("/api/auth", (req, res) => {
   const action = req.query.action;
 
   if (action === "signup") {
-    const { firstName, lastName, email, password, country, role = "photographer", clubName, registrationNo } = req.body;
+    const { firstName, lastName, email, password, country, role = "photographer", clubName, registrationNo } 
+    = req.body;
     if (!firstName || !lastName || !email || !password || !country) {
       return res.status(400).json({ error: "All required fields must be filled." });
     }
@@ -188,9 +188,9 @@ app.post("/api/auth", (req, res) => {
   return res.status(400).json({ error: "Invalid action" });
 });
 
-// ==========================================
+
 // 2. PHOTOGRAPHERS (GET LIST & SINGLE PROFILE)
-// ==========================================
+
 app.get("/api/photographers", (req, res) => {
   const baseUrl = getBaseUrl(req);
   const { slug } = req.query;
@@ -245,9 +245,8 @@ app.get("/api/photographers", (req, res) => {
   });
 });
 
-// ==========================================
-// 3. UPDATE PHOTOGRAPHER PROFILE (PUT - UNI STYLE)
-// ==========================================
+// 3. UPDATE PHOTOGRAPHER PROFILE 
+
 app.put("/api/photographers/:id", verifyToken, authorizeRoles("photographer", "admin"), upload.single("avatar"), (req, res) => {
   const { id } = req.params;
   const { tagline, instagram_url, achievement_1, achievement_2, achievement_3, statement } = req.body;
@@ -289,9 +288,8 @@ app.put("/api/photographers/:id", verifyToken, authorizeRoles("photographer", "a
   });
 });
 
-// ==========================================
 // 4. PHOTOS (GET ALL/FILTER/SEARCH, UPLOAD, DELETE)
-// ==========================================
+
 app.get("/api/photos", (req, res) => {
   const baseUrl = getBaseUrl(req);
   const { category, search } = req.query;
@@ -354,9 +352,9 @@ app.delete("/api/photos/:id", verifyToken, authorizeRoles("photographer", "admin
   });
 });
 
-// ==========================================
+
 // 5. CLUB EXPEDITIONS (GET & CREATE)
-// ==========================================
+
 app.get("/api/trips", (req, res) => {
   const q = `SELECT id, club_name AS clubName, country, trip_title AS tripTitle, duration, 
                     group_size AS groupSize, landscape, description, contact_email AS contactEmail 
@@ -383,9 +381,8 @@ app.post("/api/trips", verifyToken, authorizeRoles("organizer", "admin"), (req, 
   });
 });
 
-// ==========================================
-// 6. DELETE USER ACCOUNT (DELETE - UNI STYLE)
-// ==========================================
+// 6. DELETE USER ACCOUNT 
+
 app.delete("/api/users/:id", verifyToken, (req, res) => {
   const { id } = req.params;
   if (!id) return res.status(400).json({ error: "User ID is required." });
@@ -424,9 +421,9 @@ app.delete("/api/users/:id", verifyToken, (req, res) => {
   });
 });
 
-// ==========================================
+
 // 7. ADMIN DASHBOARD (GET DATA & PUT UPDATES FOR HOME, ABOUT US & CONTENT)
-// ==========================================
+
 app.get("/api/admin", (req, res) => {
   const qPhotographers = `SELECT u.id, u.first_name, u.last_name, u.email, u.country, u.joined_date, p.slug 
                           FROM users u LEFT JOIN photographer_profiles p ON u.id = p.user_id 
